@@ -1,0 +1,40 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Equipamentos</h2>
+    <form method="get" class="mb-3 d-flex" style="max-width: 400px;">
+        <input type="text" name="q" class="form-control me-2" placeholder="Pesquisar por nome" value="{{ query }}">
+        <button type="submit" class="btn btn-outline-primary">Pesquisar</button>
+        <a href="{% url 'equipamento_create' %}" class="btn btn-success ms-2">Novo</a>
+    </form>
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Descrição</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for equipamento in equipamentos %}
+            <tr>
+                <td>{{ equipamento.nome }}</td>
+                <td>{{ equipamento.descricao }}</td>
+                <td>
+                    <a href="{% url 'equipamento_update' equipamento.pk %}" class="btn btn-sm btn-primary">Editar</a>
+                    <a href="{% url 'equipamento_delete' equipamento.pk %}" class="btn btn-sm btn-danger">Excluir</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3">Nenhum equipamento encontrado.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="container mt-4" style="max-width: 600px;">
+    <h2>Excluir Controle de EPI</h2>
+    <div class="alert alert-warning">
+        Tem certeza que deseja excluir o controle de EPI de <strong>{{ epi.colaborador }}</strong> para o equipamento <strong>{{ epi.equipamento }}</strong>?
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirmar Exclusão</button>
+        <a href="{% url 'epi_list' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

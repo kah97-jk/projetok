@@ -1,0 +1,40 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="container mt-4" style="max-width: 600px;">
+    <h2>{% if is_edit %}Editar Controle de EPI{% else %}Cadastrar Controle de EPI{% endif %}</h2>
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+    <form method="post" id="epiForm">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a href="{% url 'epi_list' %}" class="btn btn-secondary">Voltar</a>
+    </form>
+</div>
+<script>
+// Exibe campos de devolução apenas para status específicos
+function toggleDevolucaoFields() {
+    const status = document.getElementById('id_status').value;
+    const dataDevolucao = document.getElementById('id_data_devolucao').closest('p');
+    const obsDevolucao = document.getElementById('id_observacao_devolucao').closest('p');
+    if (["devolvido", "danificado", "perdido"].includes(status)) {
+        dataDevolucao.style.display = '';
+        obsDevolucao.style.display = '';
+    } else {
+        dataDevolucao.style.display = 'none';
+        obsDevolucao.style.display = 'none';
+    }
+}
+document.addEventListener('DOMContentLoaded', function() {
+    const statusField = document.getElementById('id_status');
+    if (statusField) {
+        statusField.addEventListener('change', toggleDevolucaoFields);
+        toggleDevolucaoFields();
+    }
+});
+</script>
+{% endblock %}

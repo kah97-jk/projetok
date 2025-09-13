@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="container mt-4" style="max-width: 500px;">
+    <h2>Excluir Equipamento</h2>
+    <div class="alert alert-warning">
+        Tem certeza que deseja excluir o equipamento <strong>{{ equipamento.nome }}</strong>?
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirmar Exclusão</button>
+        <a href="{% url 'equipamento_list' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}
