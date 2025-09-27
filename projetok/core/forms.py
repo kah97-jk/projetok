@@ -38,3 +38,17 @@ class EmprestimoEPIForm(forms.ModelForm):
         else:
             # No modo edição, todos os status aparecem
             self.fields['status'].choices = EmprestimoEPI.STATUS_CHOICES
+
+class EmprestimoEPIStatusForm(forms.ModelForm):
+    class Meta:
+        model = EmprestimoEPI
+        fields = ['status', 'data_devolucao', 'observacao_devolucao']
+        widgets = {
+            'data_devolucao': forms.DateTimeInput(attrs={'type': 'datetime-local'}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Campos de devolução só aparecem para status específicos
+        self.fields['data_devolucao'].required = False
+        self.fields['observacao_devolucao'].required = False

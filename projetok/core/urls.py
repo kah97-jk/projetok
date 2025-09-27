@@ -18,4 +18,9 @@ urlpatterns = [
     path('epis/novo/', views.epi_create, name='epi_create'),
     path('epis/<int:pk>/editar/', views.epi_update, name='epi_update'),
     path('epis/<int:pk>/excluir/', views.epi_delete, name='epi_delete'),
+    # Relatórios de EPI
+    path('relatorio-epis/', views.epi_report, name='epi_report'),
+    path('relatorio-epis/<int:pk>/status/', views.epi_status_update, name='epi_status_update'),
+    # Perfil do Jonas
+    path('perfil/', views.perfil_view, name='perfil'),
 ]

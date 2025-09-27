@@ -1,0 +1,28 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="container mt-4" style="max-width: 600px;">
+    <h2>Atualizar Status do EPI</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-2">
+            <label class="form-label">Colaborador</label>
+            <input type="text" class="form-control" value="{{ epi.colaborador }}" disabled>
+        </div>
+        <div class="mb-2">
+            <label class="form-label">Equipamento</label>
+            <input type="text" class="form-control" value="{{ epi.equipamento }}" disabled>
+        </div>
+        <div class="mb-2">
+            <label class="form-label">Data Entrega</label>
+            <input type="text" class="form-control" value="{{ epi.data_entrega|date:'d/m/Y H:i' }}" disabled>
+        </div>
+        <div class="mb-2">
+            <label class="form-label">Data Prevista Devolução</label>
+            <input type="text" class="form-control" value="{{ epi.data_prevista_devolucao|date:'d/m/Y H:i' }}" disabled>
+        </div>
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a href="{% url 'epi_report' %}" class="btn btn-secondary">Voltar</a>
+    </form>
+</div>
+{% endblock %}

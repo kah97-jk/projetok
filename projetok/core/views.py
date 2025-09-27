@@ -1,12 +1,13 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from .models import Colaborador, Equipamento, EmprestimoEPI
-from .forms import ColaboradorForm, EquipamentoForm, EmprestimoEPIForm
+from .forms import ColaboradorForm, EquipamentoForm, EmprestimoEPIForm, EmprestimoEPIStatusForm
+from .forms_perfil import PerfilForm
 
 def base_view(request):
     # Dados fictícios do usuário
     user = {
-        'name': 'João Silva',
+        'name': 'Jonas da Silva',
         'photo_url': 'https://randomuser.me/api/portraits/men/32.jpg',
     }
     return render(request, 'core/base.html', {'user': user})
@@ -129,3 +130,54 @@ def epi_delete(request, pk):
         messages.success(request, 'Controle de EPI excluído com sucesso!')
         return redirect('epi_list')
     return render(request, 'core/epi_confirm_delete.html', {'epi': epi})
+
+def epi_report(request):
+    colaborador = request.GET.get('colaborador', '').strip()
+    equipamento = request.GET.get('equipamento', '').strip()
+    status = request.GET.get('status', '').strip()
+    epis = EmprestimoEPI.objects.select_related('colaborador', 'equipamento').all()
+    if colaborador:
+        epis = epis.filter(colaborador__nome__icontains=colaborador)
+    if equipamento:
+        epis = epis.filter(equipamento__nome__icontains=equipamento)
+    if status:
+        epis = epis.filter(status=status)
+    return render(request, 'core/epi_report.html', {
+        'epis': epis,
+        'status_choices': EmprestimoEPI.STATUS_CHOICES,
+    })
+
+def epi_status_update(request, pk):
+    epi = get_object_or_404(EmprestimoEPI, pk=pk)
+    if request.method == 'POST':
+        form = EmprestimoEPIStatusForm(request.POST, instance=epi)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Status atualizado com sucesso!')
+            return redirect('epi_report')
+        else:
+            messages.error(request, 'Erro ao atualizar status.')
+    else:
+        form = EmprestimoEPIStatusForm(instance=epi)
+    return render(request, 'core/epi_status_update.html', {'form': form, 'epi': epi})
+
+def perfil_view(request):
+    # Dados fictícios do perfil do Jonas
+    initial_data = {
+        'nome': 'Jonas da Silva',
+        'idade': 32,
+        'setor': 'Obras',
+        'matricula': '123456',
+        'foto': 'https://randomuser.me/api/portraits/men/32.jpg',
+        'email': 'jonas.silva@epicon.com',
+        'telefone': '(11) 99999-8888',
+    }
+    if request.method == 'POST':
+        form = PerfilForm(request.POST)
+        if form.is_valid():
+            messages.success(request, 'Perfil atualizado com sucesso!')
+        else:
+            messages.error(request, 'Erro ao atualizar perfil. Verifique os dados.')
+    else:
+        form = PerfilForm(initial=initial_data)
+    return render(request, 'core/perfil.html', {'form': form, 'foto': initial_data['foto']})
